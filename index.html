@@ -3,35 +3,216 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2eee6">
-  <meta name="description" content="KinetIQ is a student-built running sleeve prototype for tracking movement and comparing runs against a personal baseline.">
-  <title>KinetIQ — DRTG</title>
+  <meta name="theme-color" content="#f5f2ea">
+  <meta name="description" content="KinetIQ is designed to help runners explore changes in knee movement and thigh pressure against a personal baseline.">
+  <title>KinetIQ — Your run, in context</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="nav" id="top">
-    <a class="brand" href="#top" aria-label="KinetIQ by DRTG, home"><img src="drtg-mark.jpg" alt=""><span>DRTG</span><b>KinetIQ</b></a>
-    <nav aria-label="Main navigation"><a href="#idea">The idea</a><a href="#how">How it works</a><a href="#app">The app</a><a href="#team">Our team</a></nav>
-    <a class="nav-note" href="#prototype">Conrad Challenge project</a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <a class="brand" href="#top" aria-label="KinetIQ by DRTG, home">
+      <img src="drtg-mark.jpg" alt="">
+      <span>DRTG</span>
+      <b>KinetIQ</b>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#how">How it works</a>
+      <a href="#impact">Why it matters</a>
+      <a href="#app">The app</a>
+      <a href="#team">Our team</a>
+    </nav>
+    <a class="nav-note" href="#how">Movement, made personal <span>↘</span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
   </header>
+
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy"><p class="eyebrow">DRTG · Conrad Challenge</p><h1 id="hero-title">KinetIQ <span>by DRTG</span></h1><p class="hero-tagline">REAL FEEDBACK<br>WITHOUT THE<br>PREMIUM PRICE</p><a class="plain-link" href="#idea">What we’re building <span>↓</span></a><p class="byline">A student project</p></div>
-      <figure class="hero-product"><img src="sleeve-concept.png" alt="Four-view design rendering of the KinetIQ knee sleeve"><figcaption>Sleeve design concept · AI-generated with Claude</figcaption></figure>
-      <div class="hero-bottom mono"><span>KINETIQ / DRTG</span><span>BUILT BY STUDENTS, IN DEVELOPMENT</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> DRTG · RUNNING, IN A NEW LIGHT</p>
+        <h1 id="hero-title">Your run.<br><span>Your own reference.</span></h1>
+        <p class="hero-deck">KinetIQ is designed to bring knee movement and thigh-pressure signals together, so runners can explore how their own movement changes across runs.</p>
+        <a class="plain-link" href="#how">Explore the design <span>↓</span></a>
+        <p class="byline">A personal view of movement · by DRTG</p>
+      </div>
+      <figure class="hero-product">
+        <img src="sleeve-concept.png" alt="Four-view design rendering of the KinetIQ running sleeve">
+        <figcaption><span>THE SLEEVE</span> Design visualization</figcaption>
+      </figure>
+      <div class="hero-bottom mono">
+        <span>TWO MOTION SENSORS</span>
+        <span>TWO PRESSURE SENSORS</span>
+        <span>ONE PERSONAL BASELINE</span>
+      </div>
     </section>
-    <section class="problem section" id="idea"><div class="section-head"><h2>Your watch tracks the run.<br><span>What about your stride?</span></h2></div><div class="problem-copy"><p>Most watches track pace and distance. It’s harder to see how your leg movement changes from one run to the next. That’s what we’re exploring with KinetIQ.</p><p class="source-note">One systematic review reported pooled running injury incidence of 40.2% and prevalence of 44.6%. These are broad study estimates, not predictions for any runner. <a href="https://doi.org/10.1016/j.jshs.2021.04.001" target="_blank" rel="noreferrer">Kakouris et al., 2021 ↗</a></p></div></section>
-    <section class="idea section dark" id="prototype"><div class="section-head"><h2>No two runners move alike.<br><span>Your runs should be compared with yours.</span></h2></div><div class="idea-copy"><p>KinetIQ brings together motion tracking and thigh-pressure sensing. We want it to help you compare your runs with your own earlier runs, not with somebody else’s stride.</p><p>We’re still building the prototype. It’s for noticing changes, not diagnosing or preventing injuries.</p></div><div class="idea-points"><span>Personal movement</span><span>Across running sessions</span><span>No subscription planned</span></div></section>
-    <section class="how section" id="how"><div class="section-head"><h2>Four sensors.<br><span>One running sleeve.</span></h2></div><div class="how-grid"><figure class="sleeve-detail"><img src="controller-board.png" alt="3D board design with connectors for the thigh and shin motion sensors and pressure sensors"><figcaption>DRTG hub board design · in development</figcaption></figure><div class="steps"><article><div><h3>Wear</h3><p>A compression sleeve holds four sensors around the leg.</p></div></article><article><div><h3>Measure</h3><p>Two BMI270 IMUs track thigh and shin movement. Two FSR402 sensors read pressure changes on the front and back of the thigh.</p></div></article><article><div><h3>Send</h3><p>A Seeed XIAO nRF52840 processes the signals and sends them to the app over Bluetooth.</p></div></article><article><div><h3>Compare</h3><p>Calibration and a personal baseline help put later runs in context.</p></div></article></div></div></section>
-    <section class="baseline section dark"><div class="section-head"><h2>See what’s changed<br><span>since your first runs.</span></h2></div><div class="baseline-copy"><p>We’d use your first runs to set a personal baseline. Later runs could then be compared with that starting point.</p><p class="mono note">Illustrative signal · not real runner data</p></div><div class="chart"><div class="chart-label mono"><span>Your baseline</span><span>Runs →</span></div><svg viewBox="0 0 800 180" preserveAspectRatio="none" role="img" aria-label="Illustrative movement line around a personal baseline"><path class="base-line" d="M0 92 C100 84 150 97 240 91 S390 88 480 93 620 87 800 91"/><path class="run-line" d="M0 105 C45 97 65 58 112 69 S177 130 223 108 274 78 314 82 370 118 411 101 460 61 505 69 562 127 604 108 657 86 692 91 748 113 800 76"/></svg><div class="chart-key mono"><span><i></i> Baseline</span><span><i></i> One run · illustrative</span></div></div></section>
-    <section class="app section" id="app"><div class="section-head"><h2>The app is<br><span>taking shape.</span></h2></div><div class="app-intro"><p>These screens are from our app prototype and use demo readings. We’re working toward live sensor data, run summaries and comparisons with your baseline.</p><p class="mono note">Prototype screens · numbers shown are demo data</p></div><div class="screens"><figure><img src="app-live.png" alt="KinetIQ app screen showing live running movement readings"><figcaption>Live view</figcaption></figure><figure><img src="app-sessions.png" alt="KinetIQ app screen showing running sessions and baseline comparisons"><figcaption>Session view</figcaption></figure><figure><img src="app-trends.png" alt="KinetIQ app screen showing movement trends across sessions"><figcaption>Trend view</figcaption></figure></div></section>
-    <section class="difference section"><div class="section-head"><h2>What KinetIQ<br><span>adds to your run.</span></h2></div><div class="difference-list"><article><h3>Running watches</h3><p>Useful for pace, distance and everyday running metrics.</p></article><article><h3>Gait assessments</h3><p>Detailed analysis with specialist equipment and professional guidance.</p></article><article class="kinetiq-row"><h3>KinetIQ <small>PROTOTYPE</small></h3><p>Exploring repeated knee movement and thigh-pressure tracking against a runner’s own baseline.</p></article></div></section>
-    <section class="team section dark" id="team"><div class="section-head"><h2>We’re DRTG.<br><span>Three students building a prototype.</span></h2></div><p class="team-intro">We’re a team of students who like running, fitness and figuring things out by making them. We’ve worked together on the research, sleeve design and prototype.</p><div class="team-list"><article><h3>Software &amp; electronics</h3></article><article><h3>Hardware &amp; sensors</h3></article><article><h3>Project coordination</h3></article></div></section>
-    <section class="price section"><div class="section-head"><h2>Our target:<br><span>under US$100.</span></h2></div><div class="price-copy"><p>Under US$100 is our goal for the sleeve, not a confirmed price. We don’t plan to charge a monthly app fee.</p></div></section>
-    <section class="closing"><img src="drtg-mark.jpg" alt="DRTG symbol"><div><p class="mono">DRTG · CONRAD CHALLENGE</p><h2>We’re still building KinetIQ.</h2><a class="plain-link" href="#how">See how it works <span>↑</span></a></div></section>
+
+    <section class="signals section" id="idea">
+      <div class="section-head">
+        <p class="eyebrow">MORE THAN PACE</p>
+        <h2>Movement has<br><span>its own story.</span></h2>
+      </div>
+      <p class="section-intro">A watch can tell you how far and how fast. KinetIQ is designed to focus on movement around the knee and pressure patterns in the thigh, with your own earlier runs as the reference—not a universal ideal stride.</p>
+      <div class="signal-grid">
+        <article class="signal-card signal-sage">
+          <span class="signal-index">01 / MOTION</span>
+          <h3>Thigh + shin</h3>
+          <p>Two BMI270 six-axis IMUs are positioned above and below the knee in the sleeve design.</p>
+        </article>
+        <article class="signal-card signal-blue">
+          <span class="signal-index">02 / PRESSURE</span>
+          <h3>Front + back of thigh</h3>
+          <p>Two FSR402 sensors are intended to capture changing pressure signals from the thigh.</p>
+        </article>
+        <article class="signal-card signal-amber">
+          <span class="signal-index">03 / CONTEXT</span>
+          <h3>Your baseline</h3>
+          <p>The concept is to compare each runner’s movement with their own earlier sessions, rather than a one-size-fits-all gait target.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="how section dark" id="how">
+      <div class="section-head">
+        <p class="eyebrow">THE INTENDED FLOW</p>
+        <h2>From first fit<br><span>to personal context.</span></h2>
+      </div>
+      <p class="section-intro">These steps describe the intended KinetIQ experience. Sensor accuracy, gait interpretation and health outcomes have not been independently validated.</p>
+      <div class="how-grid">
+        <figure class="sleeve-detail">
+          <img src="controller-board.png" alt="Controller board design with labeled connections for pressure and motion sensors">
+          <figcaption>Controller board design</figcaption>
+        </figure>
+        <div class="steps">
+          <article>
+            <span class="step-number">01</span>
+            <div><h3>Wear</h3><p>A compression knee sleeve holds two IMUs above and below the knee, plus two thigh-pressure sensors in custom 3D-printed cases and sleeve pockets.</p></div>
+          </article>
+          <article>
+            <span class="step-number">02</span>
+            <div><h3>Sense</h3><p>The IMUs are intended to measure thigh and shin motion for knee-bend and cadence estimates. The FSR402 sensors read changing pressure patterns.</p></div>
+          </article>
+          <article>
+            <span class="step-number">03</span>
+            <div><h3>Connect</h3><p>The design uses a Seeed XIAO nRF52840 to process sensor signals and send them to a mobile app over Bluetooth.</p></div>
+          </article>
+          <article>
+            <span class="step-number">04</span>
+            <div><h3>Align</h3><p>The intended pre-run setup guides a runner through several movements to align the sensors and zero the readings.</p></div>
+          </article>
+          <article>
+            <span class="step-number">05</span>
+            <div><h3>Build a reference</h3><p>Initial sessions are intended to create a personal movement baseline, instead of comparing every runner with the same template.</p></div>
+          </article>
+          <article>
+            <span class="step-number">06</span>
+            <div><h3>Review changes</h3><p>Later runs could be compared with that baseline to explore persistent differences—such as stride changes or uneven loading. These signals are not a diagnosis.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="baseline section">
+      <div class="section-head">
+        <p class="eyebrow">A DIFFERENT KIND OF COMPARISON</p>
+        <h2>Not someone else’s stride.<br><span>Your own starting point.</span></h2>
+      </div>
+      <p class="section-intro">The idea behind a personal baseline is simple: movement differs from person to person. A future KinetIQ experience would put a runner’s later sessions alongside their own initial readings.</p>
+      <p class="mono note">Illustrative signal only · not measured runner data</p>
+      <div class="chart">
+        <div class="chart-label mono"><span>Your baseline</span><span>Later runs →</span></div>
+        <svg viewBox="0 0 800 180" preserveAspectRatio="none" role="img" aria-label="Illustrative movement line shown against a personal baseline">
+          <path class="base-line" d="M0 92 C100 84 150 97 240 91 S390 88 480 93 620 87 800 91"/>
+          <path class="run-line" d="M0 105 C45 97 65 58 112 69 S177 130 223 108 274 78 314 82 370 118 411 101 460 61 505 69 562 127 604 108 657 86 692 91 748 113 800 76"/>
+        </svg>
+        <div class="chart-key mono"><span><i></i> Baseline</span><span><i></i> Example run · illustrative</span></div>
+      </div>
+    </section>
+
+    <section class="app section tinted" id="app">
+      <div class="section-head">
+        <p class="eyebrow">A LOOK AT THE APP CONCEPT</p>
+        <h2>Signals, made<br><span>easier to read.</span></h2>
+      </div>
+      <div class="app-intro">
+        <p>These interface screens show the direction for live readings, session history and movement trends. The values shown are demo data, not results from a runner.</p>
+        <p class="mono note">APP SCREENS · DEMO READINGS</p>
+      </div>
+      <div class="screens">
+        <figure><img src="app-live.png" alt="KinetIQ app concept showing illustrative live running movement readings"><figcaption><span>01</span> Live view</figcaption></figure>
+        <figure><img src="app-sessions.png" alt="KinetIQ app concept showing demo running sessions and baseline comparisons"><figcaption><span>02</span> Session view</figcaption></figure>
+        <figure><img src="app-trends.png" alt="KinetIQ app concept showing illustrative movement trends across sessions"><figcaption><span>03</span> Trend view</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="impact section" id="impact">
+      <div class="impact-copy">
+        <p class="eyebrow">A WIDER PURPOSE</p>
+        <h2>Make movement<br><span>easier to understand.</span></h2>
+        <p>KinetIQ’s broader goal is to make personal movement tracking more approachable for recreational runners. A clearer record of changes could help someone reflect on their training or start a more informed conversation with a coach or health professional.</p>
+        <p class="impact-caveat">That is an intended benefit, not a proven health outcome. KinetIQ is not designed to diagnose, prevent or treat injury, and it does not replace professional advice.</p>
+      </div>
+      <aside class="impact-context">
+        <span class="impact-mark" aria-hidden="true">“</span>
+        <p>Injury research offers context for why runners may care about movement—not evidence that this product prevents injury.</p>
+        <p class="source-note">One systematic review reported pooled running-injury incidence of 40.2% and prevalence of 44.6%. These broad study estimates are not an individual runner’s risk. <a href="https://doi.org/10.1016/j.jshs.2021.04.001" target="_blank" rel="noreferrer">Kakouris et al., 2021 ↗</a></p>
+      </aside>
+    </section>
+
+    <section class="team section dark" id="team">
+      <div class="section-head">
+        <p class="eyebrow">THE PEOPLE BEHIND KINETIQ</p>
+        <h2>Different strengths.<br><span>One shared project.</span></h2>
+      </div>
+      <p class="team-intro">Market research, sleeve design and prototyping brought the team together. Each member took the lead in a different part of the work.</p>
+      <div class="team-list">
+        <article class="team-card">
+          <span class="team-index">01 / SOFTWARE</span>
+          <h3>Daniel Tan</h3>
+          <p>Coding, website and app development, and electronics.</p>
+        </article>
+        <article class="team-card">
+          <span class="team-index">02 / HARDWARE</span>
+          <h3>Lawrence Zhu</h3>
+          <p>Hardware, robotics and 3D modelling.</p>
+        </article>
+        <article class="team-card">
+          <span class="team-index">03 / TEAM</span>
+          <h3>Ryan Yuan</h3>
+          <p>Team coordination, early-adopter outreach, social media and video production.</p>
+        </article>
+      </div>
+      <p class="team-photo-note"><span></span> A team photo can be added when one is available.</p>
+    </section>
+
+    <section class="price section" id="price">
+      <div class="price-card">
+        <div>
+          <p class="eyebrow">A PLANNING TARGET</p>
+          <h2>Under <span>US$100.</span></h2>
+        </div>
+        <div class="price-copy">
+          <p>The current goal is to price one sleeve below US$100. The brief estimates manufacturing at about US$65 per unit; shipping, app hosting and other operating costs are additional. This is a target, not a confirmed retail price.</p>
+          <a class="plain-link" href="#team">Meet the team <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <img src="drtg-mark.jpg" alt="">
+      <div>
+        <p class="mono">DRTG · PERSONAL MOVEMENT TRACKING</p>
+        <h2>Your run, in context.</h2>
+        <a class="plain-link" href="#top">Back to the beginning <span>↑</span></a>
+      </div>
+    </section>
   </main>
-  <footer class="footer"><a class="footer-brand" href="#top">KinetIQ <span>by DRTG</span></a><p>KinetIQ is a movement-monitoring prototype, not a medical device. It does not diagnose, treat or prevent injury, or replace professional medical advice.</p><a class="mono back" href="#top">BACK TO TOP ↑</a></footer>
+
+  <footer class="footer">
+    <a class="footer-brand" href="#top">KinetIQ <span>by DRTG</span></a>
+    <p>KinetIQ is designed as a movement-monitoring tool. It is not a medical device and does not diagnose, treat or prevent injury.</p>
+    <a class="mono back" href="#top">BACK TO TOP ↑</a>
+  </footer>
   <script src="script.js"></script>
 </body>
 </html>
