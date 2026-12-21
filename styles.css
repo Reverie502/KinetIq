@@ -159,16 +159,23 @@ img {
 }
 
 .hero h1 {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .16em;
   margin: 24px 0 17px;
-  font-size: clamp(54px, 7.5vw, 88px);
+  font-size: clamp(64px, 10.5vw, 124px);
   font-weight: 600;
   letter-spacing: -.075em;
   line-height: .98;
+  white-space: nowrap;
 }
 
 .hero h1 span {
   color: #888980;
-  font-weight: 450;
+  font-size: .2em;
+  font-weight: 500;
+  letter-spacing: .04em;
 }
 
 .hero-deck {
@@ -315,8 +322,8 @@ img {
   background: #efe8d8;
 }
 
-.signal-index,
-.team-index {
+.signal-label,
+.team-label {
   color: #77776f;
   font: 8px var(--mono);
   letter-spacing: .08em;
@@ -390,22 +397,9 @@ img {
 }
 
 .steps article {
-  display: grid;
-  grid-template-columns: 35px 1fr;
-  gap: 14px;
+  display: block;
   padding: 19px 0;
   border-bottom: 1px solid #45463f;
-}
-
-.step-number {
-  display: grid;
-  width: 27px;
-  height: 27px;
-  place-items: center;
-  border-radius: 50%;
-  background: #3b4039;
-  color: var(--sage);
-  font: 8px var(--mono);
 }
 
 .steps h3 {
@@ -468,6 +462,56 @@ img {
   stroke-width: 2;
 }
 
+.signal-playhead line {
+  stroke: #839fb0;
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+}
+
+.signal-playhead circle {
+  fill: #839fb0;
+  stroke: var(--paper);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-controls {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 18px;
+  margin: 8px 0 18px;
+}
+
+.signal-toggle {
+  padding: 8px 13px;
+  border: 1px solid #d7d1c5;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--ink);
+  font: 9px var(--mono);
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.signal-toggle:hover {
+  background: #e8e5dc;
+}
+
+.signal-scrubber-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #918f85;
+  font-size: 8px;
+}
+
+.signal-scrubber {
+  width: 100%;
+  accent-color: var(--blue-deep);
+  cursor: pointer;
+}
+
 .chart-key {
   justify-content: center;
   gap: 24px;
@@ -526,15 +570,9 @@ img {
 }
 
 .screens figcaption {
-  display: flex;
-  gap: 9px;
   margin: 10px 4px 0;
   color: #74736c;
   font: 8px var(--mono);
-}
-
-.screens figcaption span {
-  color: var(--blue-deep);
 }
 
 .impact {
@@ -650,7 +688,7 @@ img {
   line-height: 1.8;
 }
 
-.team-index {
+.team-label {
   color: var(--sage);
 }
 
@@ -902,7 +940,7 @@ img {
   }
 
   .hero h1 {
-    font-size: clamp(42px, 11vw, 58px);
+    font-size: clamp(48px, 13vw, 68px);
   }
 
   .hero-deck {
@@ -979,6 +1017,10 @@ img {
   .chart-key {
     gap: 14px;
     font-size: 7px;
+  }
+
+  .chart-controls {
+    gap: 12px;
   }
 
   .screens {
@@ -1067,7 +1109,8 @@ img {
   }
 
   .plain-link,
-  .nav-note {
+  .nav-note,
+  .signal-toggle {
     transition: none;
   }
 }
